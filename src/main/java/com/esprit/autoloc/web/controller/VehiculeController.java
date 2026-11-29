@@ -1,6 +1,7 @@
 package com.esprit.autoloc.web.controller;
 
 import com.esprit.autoloc.domain.Vehicule;
+import com.esprit.autoloc.dto.VehiculeDTO;
 import com.esprit.autoloc.service.IVehiculeService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -36,5 +37,16 @@ public class VehiculeController {
     @DeleteMapping("/{id}")
     public void delete(@PathVariable Long id) {
         vehiculeService.deleteVehicule(id);
+    }
+
+    @PutMapping("/{idVehicule}/equipements/{idEquipement}")
+    public VehiculeDTO affecterVehiculeAEquipement(@PathVariable Long idVehicule, @PathVariable Long idEquipement) {
+        return vehiculeService.affecterVehiculeAEquipement(idVehicule, idEquipement);
+    }
+
+    @PutMapping("/affecter-maintenance")
+    public VehiculeDTO affecterMaintenanceAvehicule(@RequestParam String description,
+                                                    @RequestParam String immatriculation) {
+        return vehiculeService.affecterMaintenanceAvehicule(description, immatriculation);
     }
 }
