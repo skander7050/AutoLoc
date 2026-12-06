@@ -10,7 +10,6 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDate;
 import java.util.List;
 
 @Slf4j
@@ -24,9 +23,8 @@ public class ContratSchedulerService {
     @Scheduled(cron = "0 0 7 * * MON-FRI")
     @Transactional(readOnly = true)
     public void identifierContratsArrivantAEcheance() {
-        LocalDate aujourdhui = LocalDate.now();
         List<ContratDTO> contrats = contratRepository
-                .findByValideTrueAndReservationDateFinBetween(aujourdhui, aujourdhui.plusDays(2))
+                .findContratsArrivantAEcheanceSousNHeures(48)
                 .stream()
                 .map(ContratMapper::toDTO)
                 .toList();
