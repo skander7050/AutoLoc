@@ -14,4 +14,7 @@ public interface ContratRepository extends JpaRepository<Contrat, Long> {
 
     // Échéance d'un contrat = date de fin de la réservation associée
     List<Contrat> findByValideTrueAndReservationDateFinBetween(LocalDate debut, LocalDate fin);
+
+    // Contrats d'un client identifié par son nom et son prénom (Contrat -> Reservation -> Client)
+    List<Contrat> findByReservationClientNomAndReservationClientPrenom(String nom, String prenom);
 }
